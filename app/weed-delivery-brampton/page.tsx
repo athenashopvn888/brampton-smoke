@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import DeliveryContent from "../delivery/DeliveryContent";
+import DeliveryContent, { type Product } from "../delivery/DeliveryContent";
+import { getDeliveryCatalog } from "../lib/deliveryCatalog.ts";
 import menu from "../delivery/delivery-menu.json";
 
 const title = "Weed Delivery Brampton | Brampton Smoke Cannabis";
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WeedDeliveryBramptonPage() {
+export default async function WeedDeliveryBramptonPage() {
+  const catalog = await getDeliveryCatalog();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -47,7 +49,7 @@ export default function WeedDeliveryBramptonPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <DeliveryContent />
+      <DeliveryContent initialProducts={catalog.products as Product[]} />
     </>
   );
 }
