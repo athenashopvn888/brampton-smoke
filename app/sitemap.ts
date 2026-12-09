@@ -128,6 +128,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const whyIsWeedCalledPotArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/why-is-weed-called-pot`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
   const guidePages: MetadataRoute.Sitemap = [...GUIDE_REGISTRY, ...DELIVERY_GUIDE_REGISTRY].map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
     lastModified: now,
@@ -149,6 +158,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         "indica-sativa-hybrid-label-terms",
         "nug-run-vs-trim-run",
         "what-does-terpy-mean",
+        "why-is-weed-called-pot",
       ]);
       fleetArticlePages = loaded.articles.filter((article) => !codedSlugs.has(article.slug)).map((article) => ({
         url: `${BASE}/articles/${article.slug}`,
@@ -161,5 +171,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fleetArticlePages = [];
   }
 
-  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...cannabisAtWorkArticle, ...indicaSativaHybridArticle, ...nugRunVsTrimRunArticle, ...whatDoesTerpyMeanArticle, ...seoPages, ...fleetArticlePages]);
+  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...cannabisAtWorkArticle, ...indicaSativaHybridArticle, ...nugRunVsTrimRunArticle, ...whatDoesTerpyMeanArticle, ...whyIsWeedCalledPotArticle, ...seoPages, ...fleetArticlePages]);
 }
