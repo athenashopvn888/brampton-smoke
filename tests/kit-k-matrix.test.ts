@@ -23,7 +23,7 @@ test("K1 empty bundle (no rows) == coded state", async () => {
   assert.deepEqual(resolveBanners({ ...base, slots: [] } as any), CODED_BANNERS);
 });
 test("K1 Coded-mode rows also == coded", () => {
-  const b: any = { ...base, slots: ["VAPES", "CIGARETTES"].map((spot) => ({ page: "TV2", spot, mode: "Coded", image: "/a.webp", offImage: "/b.webp", promoStart: "2026-01-01", promoEnd: "2027-01-01" })).concat([{ page: "TV", spot: "Fullscreen promo 1", mode: "Coded", image: "/a.webp", promoStart: "2026-01-01", promoEnd: "2027-01-01" } as any]) };
+  const b: any = { ...base, slots: ["VAPES", "CIGARETTES"].map((spot) => ({ page: "TV2", spot, mode: "Coded", image: "/a.webp", offImage: "/b.webp", promoStart: "2026-01-01", promoEnd: "2027-01-01" })).concat([{ page: "TV", spot: "Fullscreen promo 1", mode: "Coded", image: "/a.webp", offImage: "/b.webp", promoStart: "2026-01-01", promoEnd: "2027-01-01" } as any]) };
   assert.deepEqual(resolveTvCards(b, now), {}); assert.deepEqual(resolveFullscreenPromos(b, now), []);
 });
 test("K4 broken promo/off image -> normal card", () => {

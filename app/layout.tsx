@@ -1,3 +1,4 @@
+import RefreshStoreMenu from "./components/RefreshStoreMenu";
 import { cigaretteSafeContent, SHOW_CIGARETTES } from "./lib/siteConfig";
 import CigaretteStateProvider from "./components/CigaretteStateProvider";
 import FleetContentProvider from "./components/fleet/FleetContentProvider";
@@ -143,6 +144,7 @@ export default async function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${montserrat.variable} ${outfit.variable}`}>
+        <RefreshStoreMenu />
         <Link className="deliveryAnnouncement" href="/weed-delivery-brampton">
           NEW WEED DELIVERY MENU IS HERE — CLICK TO EXPLORE
         </Link>
