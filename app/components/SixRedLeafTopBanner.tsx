@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import styles from "./SixRedLeafTopBanner.module.css";
+import { useSixRedLeafBannerConfig } from "./useSixRedLeafBannerConfig";
 
 /**
  * Sponsored SixRedLeaf delivery banner.
@@ -30,6 +31,7 @@ function firstContentAfterBanner(banner: HTMLElement): HTMLElement | null {
 export default function SixRedLeafTopBanner() {
   const pathname = usePathname() || "";
   const bannerRef = useRef<HTMLElement>(null);
+  const srl = useSixRedLeafBannerConfig();
   const hidden =
     pathname === "/tv" ||
     pathname === "/tv2" ||
@@ -37,7 +39,7 @@ export default function SixRedLeafTopBanner() {
     pathname.startsWith("/tv2/");
 
   useEffect(() => {
-    if (hidden) return;
+    if (hidden || !srl.visible) return;
     const banner = bannerRef.current;
     if (!banner) return;
     let target = firstContentAfterBanner(banner);
@@ -61,15 +63,15 @@ export default function SixRedLeafTopBanner() {
       target.style.marginTop = prevMargin;
       target.style.paddingTop = prevPadding;
     };
-  }, [hidden, pathname]);
+  }, [hidden, pathname, srl.visible]);
 
-  if (hidden) return null;
+  if (hidden || !srl.visible) return null;
 
   return (
     <aside ref={bannerRef} className={styles.banner} data-sixredleaf-top-banner="" aria-label="Sponsored SixRedLeaf delivery">
       <a
         className={styles.link}
-        href="https://sixredleaf.com/delivery"
+        href={srl.href}
         target="_blank"
         rel="sponsored noopener noreferrer"
         aria-label="SixRedLeaf Smoke Shop - Native Smoke Delivery (Sponsored)"
@@ -77,13 +79,13 @@ export default function SixRedLeafTopBanner() {
         <picture>
           <source
             media="(min-width: 768px)"
-            srcSet="/images/sixredleaf-delivery-desktop.webp"
+            srcSet={srl.desktopImage ?? "/images/sixredleaf-delivery-desktop.webp"}
             width={1440}
             height={480}
           />
           <img
             className={styles.image}
-            src="/images/sixredleaf-delivery-mobile.webp"
+            src={srl.mobileImage ?? "/images/sixredleaf-delivery-mobile.webp"}
             alt="Native cigarette carton delivery Toronto - Six Red Leaf (Sponsored)"
             width={800}
             height={800}
