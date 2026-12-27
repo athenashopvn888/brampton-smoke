@@ -1383,6 +1383,10 @@
   display: none !important;
 }
 
+:global([data-sixredleaf-top-banner]) {
+  display: none !important;
+}
+
 /* Header + hiring ribbon take vertical space. Keep every product row on screen. */
 .mediaFrame {
   aspect-ratio: auto;
