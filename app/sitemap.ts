@@ -146,6 +146,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const metalVsPlasticVsWoodenGrinderArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/metal-vs-plastic-vs-wooden-grinder`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
   const guidePages: MetadataRoute.Sitemap = [...GUIDE_REGISTRY, ...DELIVERY_GUIDE_REGISTRY].map((guide) => ({
     url: `${BASE}/guides/${guide.slug}`,
     lastModified: now,
@@ -169,6 +178,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         "what-does-terpy-mean",
         "why-is-weed-called-pot",
         "what-does-sticky-mean-weed",
+        "metal-vs-plastic-vs-wooden-grinder",
       ]);
       fleetArticlePages = loaded.articles.filter((article) => !codedSlugs.has(article.slug)).map((article) => ({
         url: `${BASE}/articles/${article.slug}`,
@@ -181,5 +191,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fleetArticlePages = [];
   }
 
-  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...cannabisAtWorkArticle, ...indicaSativaHybridArticle, ...nugRunVsTrimRunArticle, ...whatDoesTerpyMeanArticle, ...whyIsWeedCalledPotArticle, ...whatDoesStickyMeanWeedArticle, ...seoPages, ...fleetArticlePages]);
+  return withoutCigaretteUrls([...guideIndex, ...guidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...cannabisAtWorkArticle, ...indicaSativaHybridArticle, ...nugRunVsTrimRunArticle, ...whatDoesTerpyMeanArticle, ...whyIsWeedCalledPotArticle, ...whatDoesStickyMeanWeedArticle, ...metalVsPlasticVsWoodenGrinderArticle, ...seoPages, ...fleetArticlePages]);
 }
