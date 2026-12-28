@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import AuthorityLanding from "../components/AuthorityLanding";
 import { AUTHORITY_PAGES } from "../lib/authorityPages";
 import { getCigaretteSnapshot, toPublicCigaretteState } from "../lib/cigaretteFeed";
+import { getLiveMenu } from "../lib/liveMenu";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -13,5 +14,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   if (!toPublicCigaretteState(await getCigaretteSnapshot()).web) redirect("/items/vapes");
-  return <AuthorityLanding page={AUTHORITY_PAGES.cigarettes} />;
+  const { items } = await getLiveMenu();
+  const cigaretteItems = items.filter((item) => item.category.toUpperCase() === "CIGARETTES");
+  return <AuthorityLanding page={AUTHORITY_PAGES.cigarettes} cigaretteItems={cigaretteItems} />;
 }
